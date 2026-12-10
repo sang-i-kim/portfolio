@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/typing.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== 맨 위: 헤더 + 네비게이션 ========== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="주 메뉴">
+      <a href="#hero" class="logo">MyPortfolio</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== 핵심 내용 ========== -->
+  <main>
+
+    <!-- 1) Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="hero-greeting">안녕하세요, 저는</p>
+        <h1 class="hero-title">
+          <span id="typing-text" class="typing-text">프론트엔드 개발자를 꿈꾸는 학습자</span><span class="typing-cursor" aria-hidden="true"></span>
+        </h1>
+        <p class="hero-description">
+          직접 만들어 보면서 배우는 것을 좋아합니다.<br>
+          이 사이트는 HTML, CSS, JavaScript만으로 만들었습니다.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) About -->
+    <section id="about" class="section reveal">
+      <h2 class="section-title">About</h2>
+      <div class="about-content">
+        <figure class="about-image">
+          <img src="images/profile.jpg" alt="나의 프로필 사진" width="240" height="240">
+        </figure>
+        <div class="about-text">
+          <h3>자기소개</h3>
+          <p>
+            안녕하세요! 웹 개발을 공부하고 있는 학습자입니다.
+            화면에 보이는 것이 어떻게 움직이는지 하나씩 이해해 가는 과정이 즐겁습니다.
+          </p>
+          <p>
+            이번 프로젝트에서는 이벤트, 상태, 화면 업데이트가 어떻게 연결되는지를 중점적으로 공부했습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Skills -->
+    <section id="skills" class="section reveal">
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills-list">
+        <li class="skill-item">HTML</li>
+        <li class="skill-item">CSS</li>
+        <li class="skill-item">JavaScript</li>
+        <li class="skill-item">Python</li>
+        <li class="skill-item">Git / GitHub</li>
+      </ul>
+    </section>
+
+    <!-- 4) Projects (카드는 8단계에서 JavaScript가 만들어 줍니다) -->
+    <section id="projects" class="section reveal">
+      <h2 class="section-title">Projects</h2>
+
+      <!-- 언어별 필터 버튼이 들어갈 자리 -->
+      <div class="filter-bar" id="filter-bar"></div>
+
+      <!-- 로딩 / 에러 / 빈 상태 문구가 들어갈 자리 -->
+      <div class="projects-status" id="projects-status" aria-live="polite"></div>
+
+      <!-- 프로젝트 카드가 들어갈 자리 -->
+      <div class="projects-grid" id="projects-grid">
+        <!-- 모양 확인용 임시 카드 (8단계에서 삭제합니다) -->
+        <article class="card">
+          <h3 class="card-title">샘플 프로젝트</h3>
+          <p class="card-desc">이 카드는 모양을 확인하기 위한 임시 카드입니다.</p>
+          <p class="card-meta">JavaScript</p>
+          <a href="#projects" class="card-link">GitHub에서 보기</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5) Contact -->
+    <section id="contact" class="section reveal">
+      <h2 class="section-title">Contact</h2>
+
+      <!-- novalidate: 브라우저 기본 검사를 끄고 우리가 만든 검사를 사용합니다 -->
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <p class="error-message" id="name-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <p class="error-message" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p class="error-message" id="message-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-button">보내기</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ========== 맨 아래: 푸터 ========== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+    <ul class="social-links">
+      <li><a href="https://github.com/sang-i-kim" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <!-- 맨 위로 가는 버튼 (스크롤하면 나타남) -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
