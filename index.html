@@ -10,6 +10,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/typing.js" defer></script>
   <script src="js/projects.js" defer></script>
+  <script src="js/skills.js" defer></script>
   <script src="js/contact.js" defer></script>
 </head>
 <body>
@@ -80,19 +81,26 @@
 
     <!-- 3) Skills -->
     <section id="skills" class="section reveal">
-      <h2 class="section-title">Skills</h2>
-      <ul class="skills-list">
-        <li class="skill-item">HTML</li>
-        <li class="skill-item">CSS</li>
-        <li class="skill-item">JavaScript</li>
-        <li class="skill-item">Python</li>
-        <li class="skill-item">Git / GitHub</li>
-      </ul>
+     <h2 class="section-title">Skills</h2>
+<p class="skills-hint">궁금한 기술을 눌러 보세요.</p>
+<ul class="skills-list">
+  <li><button type="button" class="skill-item" data-skill="HTML" aria-pressed="false">HTML</button></li>
+  <li><button type="button" class="skill-item" data-skill="CSS" aria-pressed="false">CSS</button></li>
+  <li><button type="button" class="skill-item" data-skill="JavaScript" aria-pressed="false">JavaScript</button></li>
+  <li><button type="button" class="skill-item" data-skill="Python" aria-pressed="false">Python</button></li>
+  <li><button type="button" class="skill-item" data-skill="Git / GitHub" aria-pressed="false">Git / GitHub</button></li>
+</ul>
+
+<!-- 기술을 누르면 설명과 관련 프로젝트가 나타나는 자리 -->
+<div class="skill-detail" id="skill-detail" aria-live="polite"></div>
+
+      <!-- 기술을 누르면 설명과 관련 프로젝트가 나타나는 자리 -->
+      <div class="skill-detail" id="skill-detail" aria-live="polite"></div>
     </section>
 
     <!-- 4) Projects (카드는 8단계에서 JavaScript가 만들어 줍니다) -->
-    <section id="projects" class="section reveal">
-      <h2 class="section-title">Projects</h2>
+    <section id="projects" class="section">
+      <h2 class="section-title reveal">Projects</h2>
 
       <!-- 언어별 필터 버튼이 들어갈 자리 -->
       <div class="filter-bar" id="filter-bar"></div>
@@ -102,13 +110,6 @@
 
       <!-- 프로젝트 카드가 들어갈 자리 -->
       <div class="projects-grid" id="projects-grid">
-        <!-- 모양 확인용 임시 카드 (8단계에서 삭제합니다) -->
-        <article class="card">
-          <h3 class="card-title">샘플 프로젝트</h3>
-          <p class="card-desc">이 카드는 모양을 확인하기 위한 임시 카드입니다.</p>
-          <p class="card-meta">JavaScript</p>
-          <a href="#projects" class="card-link">GitHub에서 보기</a>
-        </article>
       </div>
     </section>
 
